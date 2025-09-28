@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>打开微信聊天</title>
+  <script>
+    const wxDeepLink = 'weixin://dl/chat?userName=xyx1423482461';
+    function openWeChat() {
+      const start = Date.now();
+      window.location.href = wxDeepLink;
+      setTimeout(() => {
+        if (Date.now() - start < 2000) {
+          document.getElementById('hint').style.display = 'block';
+        }
+      }, 1500);
+    }
+    window.onload = openWeChat;
+  </script>
+  <style>
+    body{font-family:sans-serif;text-align:center;padding:40px;}
+    #hint{display:none;margin-top:20px;}
+    a.button{display:inline-block;padding:10px 16px;border-radius:6px;border:1px solid #ccc;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <h2>正在打开微信聊天…</h2>
+  <div id="hint">
+    <p>如果没有自动跳转，请点击：</p>
+    <a class="button" href="weixin://dl/chat?userName=xyx1423482461">打开微信</a>
+  </div>
+</body>
+</html>
